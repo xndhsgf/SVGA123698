@@ -17,7 +17,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
-  onLogoClick, currentUser, onBatchOpen, onStoreOpen, onConverterOpen, currentTab 
+  onLogoClick, currentUser, onBatchOpen, onStoreOpen, onConverterOpen, currentTab, onAdminToggle, onLogout 
 }) => {
   const { language, setLanguage } = useLanguage();
   // Mock settings for header display
@@ -67,10 +67,16 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="text-[7px] font-bold text-slate-500 uppercase tracking-widest mt-1">حالة العضوية</div>
                </div>
                {(currentUser.isVIP || currentUser.role === 'admin') && (
-                 <div className="w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center shadow-lg shadow-amber-500/20">
+                 <div 
+                    onClick={currentUser.role === 'admin' ? onAdminToggle : undefined}
+                    className={`w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center shadow-lg shadow-amber-500/20 ${currentUser.role === 'admin' ? 'cursor-pointer hover:scale-110 transition-transform' : ''}`}
+                 >
                     <span className="text-white text-[10px] font-black">{currentUser.role === 'admin' ? 'ADM' : 'VIP'}</span>
                  </div>
                )}
+               <button onClick={onLogout} className="p-2 text-slate-500 hover:text-red-400 transition-colors" title="تسجيل الخروج">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+               </button>
             </div>
           )}
 

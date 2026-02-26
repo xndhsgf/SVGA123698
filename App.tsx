@@ -6,6 +6,7 @@ import { Workspace } from './components/Workspace';
 import { BatchCompressor } from './components/BatchCompressor';
 import { VideoConverter } from './components/VideoConverter';
 import { Store } from './components/Store';
+import { AdminPanel } from './components/AdminPanel';
 import { AppState, FileMetadata, MaterialAsset, UserRecord, AppSettings } from './types';
 
 declare var SVGA: any;
@@ -186,11 +187,14 @@ const App: React.FC = () => {
       
       <Header 
         onLogoClick={handleReset} 
-        isAdmin={false} 
+        isAdmin={currentUser?.role === 'admin'} 
         currentUser={currentUser}
-        onAdminToggle={() => {}}
-        onLogout={() => {}}
-        isAdminOpen={false}
+        onAdminToggle={() => setState(AppState.ADMIN_PANEL)}
+        onLogout={() => {
+          setCurrentUser(null);
+          setState(AppState.IDLE);
+        }}
+        isAdminOpen={state === AppState.ADMIN_PANEL}
         onBatchOpen={() => {
           setState(AppState.BATCH_COMPRESSOR);
         }}
@@ -214,6 +218,9 @@ const App: React.FC = () => {
                   }}
                 />
               </div>
+            )}
+            {state === AppState.ADMIN_PANEL && (
+              <AdminPanel currentUser={currentUser} />
             )}
             {state === AppState.PROCESSING && fileMetadata && (
               <Workspace metadata={fileMetadata} onCancel={handleReset} settings={settings} currentUser={currentUser} />
